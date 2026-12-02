@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Portal — Employee &amp; HR Management System</title>
+    <!-- FontAwesome 6 Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+    <!-- Shared Dashboard CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Admin & HR CSS -->
+    <link rel="stylesheet" href="css/admin.css">
+    <!-- Pure CSS Component Suite -->
+    <link rel="stylesheet" href="css/pure-components.css">
+</head>
+<body>
+
+    <!-- Pure CSS Radio Tabs -->
+    <input type="radio" name="admin-tab" id="radio-dashboard" class="tab-radio" checked>
+    <input type="radio" name="admin-tab" id="radio-employees" class="tab-radio">
+    <input type="radio" name="admin-tab" id="radio-attendance" class="tab-radio">
+    <input type="radio" name="admin-tab" id="radio-leave" class="tab-radio">
+    <input type="radio" name="admin-tab" id="radio-payroll" class="tab-radio">
+    <input type="radio" name="admin-tab" id="radio-feedback" class="tab-radio">
+    <input type="radio" name="admin-tab" id="radio-complaints" class="tab-radio">
+
+    <!-- SIDEBAR (Warm Espresso Theme) -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-logo" style="background:linear-gradient(135deg, #10b981, #059669);">O</div>
+            <div class="brand-title">
+                <h6>Employee and HR Management System</h6>
+                <span>HR OPERATIONS PORTAL</span>
+            </div>
+        </div>
+
+        <!-- HR User Card -->
+        <div class="sidebar-user-card">
+            <div class="sidebar-user-avatar" style="background:linear-gradient(135deg, #10b981, #059669);">ER</div>
+            <div class="sidebar-user-info">
+                <div class="sidebar-user-name">Elena Rostova</div>
+                <div class="sidebar-user-role">
+                    <span class="admin-badge" style="background:linear-gradient(135deg, #10b981, #059669);">
+                        <i class="fas fa-user-check" style="font-size:8px;"></i> HR Specialist
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebar-menu">
+            <ul style="list-style:none; padding:0; margin:0;">
+                <li class="nav-item">
+                    <label class="menu-item label-tab-dashboard" for="radio-dashboard">
+                        <i class="fas fa-th-large"></i>
+                        HR Dashboard
+                    </label>
+                </li>
+                <li class="nav-item">
+                    <label class="menu-item label-tab-employees" for="radio-employees">
+                        <i class="fas fa-users"></i>
+                        Employees Directory
+                        <span class="menu-badge bg-primary text-white metric-total-employees">0</span>
+                    </label>
+                </li>
+                <li class="nav-item">
+                    <label class="menu-item label-tab-attendance" for="radio-attendance">
+                        <i class="fas fa-clock"></i>
+                        Attendance Management
+                    </label>
+                </li>
+                <li class="nav-item">
+                    <label class="menu-item label-tab-leave" for="radio-leave">
+                        <i class="fas fa-calendar-check"></i>
+                        Leave Approvals
+                        <span class="menu-badge bg-warning text-dark metric-pending-leaves">0</span>
+                    </label>
+                </li>
+                <li class="nav-item">
+                    <label class="menu-item label-tab-payroll" for="radio-payroll">
+                        <i class="fas fa-money-bill-wave"></i>
+                        Payroll Ledger
+                    </label>
+                </li>
+                <li class="nav-item">
+                    <label class="menu-item label-tab-feedback" for="radio-feedback">
+                        <i class="fas fa-comment-dots"></i>
+                        Employee Feedback
+                    </label>
+                </li>
+                <li class="nav-item">
+                    <label class="menu-item label-tab-complaints" for="radio-complaints">
+                        <i class="fas fa-shield-alt"></i>
+                        Grievance Tickets
+                    </label>
+                </li>
+
+                <div class="menu-category">Account</div>
+                <li class="nav-item">
+                    <a class="menu-item logout-btn" href="login.html">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Logout
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <div class="main-content">
+        <!-- TOP HEADER -->
+        <header class="top-header">
+            <div class="header-left">
+                <button type="button" class="mobile-sidebar-toggle" id="mobileSidebarToggle" title="Toggle Navigation">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="header-title">HR Management Portal</div>
+                <div class="header-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="globalHeaderSearch" class="global-header-search" placeholder="Search HR portal...">
+                </div>
+            </div>
+
+            <div class="header-right">
+                <div class="header-icons">
+                    <button type="button" class="header-icon-btn" onclick="HRMSApp.openModal('modal-calendar-view')" title="Company Calendar" aria-label="Company Calendar">
+                        <i class="fas fa-calendar-alt"></i>
+                    </button>
+                    <button type="button" class="header-icon-btn position-relative" id="btnNotificationsBell" onclick="HRMSApp.openModal('modal-notifications')" title="Notifications" aria-label="Notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="header-icon-badge" id="hrNotificationBadge">0</span>
+                    </button>
+                    <button type="button" class="header-icon-btn" onclick="HRMSApp.openModal('modal-quick-team')" title="Team Directory" aria-label="Team Directory">
+                        <i class="fas fa-users"></i>
+                    </button>
+                </div>
+
+                <!-- User Profile Anchor -->
+                <button type="button" onclick="HRMSApp.openModal('modal-user-profile')" class="user-profile" style="text-decoration:none;">
+                    <div class="user-avatar" style="background:linear-gradient(135deg, #10b981, #059669);">ER</div>
+                    <div class="user-info">
+                        <h6>Elena Rostova <span class="admin-badge" style="font-size:9px; padding:2px 6px; background:linear-gradient(135deg, #10b981, #059669);"><i class="fas fa-user-check" style="font-size:7px;"></i> HR</span></h6>
+                        <p>● Active in Office</p>
+                    </div>
+                </button>
+            </div>
+        </header>
+
+        <!-- DASHBOARD CONTAINER -->
+        <div class="dashboard-container">
+
+            <!-- TAB 1: HR DASHBOARD OVERVIEW -->
+            <div class="tab-pane" id="tab-dashboard">
+                <div class="dashboard-header">
+                    <div>
+                        <h2>Welcome back, Elena! 👋</h2>
+                        <p class="text-muted m-0" style="font-size:13px;">HR Department Overview — Live operations, shift attendance and pending requests.</p>
+                    </div>
+                    <div class="header-controls">
+                        <button type="button" onclick="HRMSApp.openModal('modal-calendar-view')" class="date-range border-0" id="headerDateRangeBadge" style="text-decoration:none; cursor:pointer;">
+                            <i class="far fa-calendar-alt text-primary"></i> <span id="header-date-range-text">Current Month</span>
+                        </button>
+                        <button type="button" onclick="HRMSApp.openMarkAttendanceModal()" class="btn btn-outline-primary rounded-pill px-3" style="font-size:12.5px;">
+                            <i class="fas fa-user-clock me-1"></i> Punch Attendance
+                        </button>
+                        <button type="button" onclick="HRMSApp.openModal('modal-add-employee')" class="btn btn-primary rounded-pill px-3" style="font-size:12.5px;">
+                            <i class="fas fa-user-plus me-1"></i> Add Employee
+                        </button>
+                        <button type="button" onclick="HRMSApp.openModal('modal-export')" class="export-btn border-0" style="text-decoration:none; cursor:pointer;">
+                            <i class="fas fa-download me-1"></i> Export
+                        </button>
+                    </div>
+                </div>
+
+                <!-- HR Mode Banner -->
+                <div class="admin-mode-banner" style="background:rgba(16,185,129,0.1); border-left-color:#10b981; color:#059669;">
+                    <i class="fas fa-user-check"></i>
+                    HR Specialist Operations Portal — Manage organization employees, mark and correct shift records, and approve leaves.
+                </div>
+
+                <!-- 3 Metric Cards -->
+                <div class="dashboard-cards">
+                    <div class="card-item card-green">
+                        <div class="card-label">Total Organization Employees</div>
+                        <div class="card-main-value metric-total-employees">0</div>
+                        <div class="card-sub-values">
+                            <span class="metric-fulltime-employees"><div class="icon">+</div> 0 Full-time</span>
+                            <span class="metric-freelance-employees" style="color:#ff6b6b;"><div class="icon">-</div> 0 Freelance</span>
+                        </div>
+                    </div>
+                    <div class="card-item card-blue">
+                        <div class="card-label">Attendance Today</div>
+                        <div class="card-main-value metric-present-today">0</div>
+                        <div class="card-sub-values">
+                            <span>● <strong class="metric-attendance-rate">0%</strong> attendance rate</span>
+                        </div>
+                    </div>
+                    <div class="card-item card-orange">
+                        <div class="card-label">Pending Leave Requests</div>
+                        <div class="card-main-value metric-pending-leaves">0</div>
+                        <div class="card-sub-values">
+                            <span>Requires HR review and decision</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Action Buttons -->
+                <div class="row g-3 mb-4">
+                    <div class="col-md-3 col-6">
+                        <div class="card-item p-3 text-center cursor-pointer" onclick="document.getElementById('radio-employees').checked = true;">
+                            <i class="fas fa-users fs-2 text-primary mb-2"></i>
+                            <h6 class="fw-bold mb-1" style="font-size:13px;">Manage Employees</h6>
+                            <small class="text-muted">Add, view, and edit roster</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="card-item p-3 text-center cursor-pointer" onclick="document.getElementById('radio-attendance').checked = true;">
+                            <i class="fas fa-clock fs-2 text-success mb-2"></i>
+                            <h6 class="fw-bold mb-1" style="font-size:13px;">Mark Attendance</h6>
+                            <small class="text-muted">Record daily punch logs</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="card-item p-3 text-center cursor-pointer" onclick="document.getElementById('radio-leave').checked = true;">
+                            <i class="fas fa-calendar-check fs-2 text-warning mb-2"></i>
+                            <h6 class="fw-bold mb-1" style="font-size:13px;">Leave Approvals</h6>
+                            <small class="text-muted">Review pending applications</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="card-item p-3 text-center cursor-pointer" onclick="document.getElementById('radio-payroll').checked = true;">
+                            <i class="fas fa-file-invoice-dollar fs-2 text-info mb-2"></i>
+                            <h6 class="fw-bold mb-1" style="font-size:13px;">Payroll Ledger</h6>
+                            <small class="text-muted">Generate &amp; view payslips</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Employees Overview -->
+                <div class="employees-section">
+                    <div class="employees-header">
+                        <h6>Organization Directory Overview</h6>
+                        <label for="radio-employees" class="btn btn-sm btn-outline-primary rounded-pill px-3" style="font-size:12px; cursor:pointer;">Full Directory &gt;</label>
+                    </div>
+                    <div class="table-responsive-wrapper">
+                        <table class="employees-table">
+                            <thead>
+                                <tr><th>Employee ID</th><th>Employee name</th><th>Email</th><th>Phone</th><th>Role</th><th>Department</th><th>Status</th><th>Action</th></tr>
+                            </thead>
+                            <tbody id="dashboardEmployeesTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: EMPLOYEES DIRECTORY -->
+            <div class="tab-pane" id="tab-employees">
+                <div class="dashboard-header">
+                    <div>
+                        <h2>Employee Management</h2>
+                        <p class="text-muted m-0" style="font-size:13px;">Manage personnel information, contact details and departments.</p>
+                    </div>
+                    <div class="header-controls">
+                        <button type="button" onclick="HRMSApp.openModal('modal-add-employee')" class="btn btn-primary rounded-pill px-4" style="font-size:13px; font-weight:600;">
+                            <i class="fas fa-user-plus me-1"></i> Add Employee
+                        </button>
+                    </div>
+                </div>
+
+                <div class="employees-section">
+                    <div class="employees-header">
+                        <h6>Full Directory (<span class="metric-total-employees">0</span> Members)</h6>
+                        <div class="employees-controls">
+                            <input type="text" class="search-box" id="employeeSearchInput" placeholder="Filter by ID, name, role...">
+                            <select class="filter-btn" id="employeeDeptFilter">
+                                <option value="all">All Departments</option>
+                                <option value="Team Projects">Team Projects</option>
+                                <option value="Team Marketing">Team Marketing</option>
+                                <option value="Engineering">Engineering</option>
+                                <option value="HR &amp; Ops">HR &amp; Ops</option>
+                            </select>
+                            <select class="filter-btn" id="employeeStatusFilter">
+                                <option value="all">All Status</option>
+                                <option value="Full-time">Full-time</option>
+                                <option value="Freelance">Freelance</option>
+                                <option value="Part-time">Part-time</option>
+                            </select>
+                            <button type="button" class="btn btn-sm btn-outline-secondary" id="resetEmployeeFiltersBtn" title="Reset Filters"><i class="fas fa-undo me-1"></i> Reset</button>
+                        </div>
+                    </div>
+                    <div class="table-responsive-wrapper">
+                        <table class="employees-table">
+                            <thead>
+                                <tr><th>Employee ID</th><th>Employee name</th><th>Email</th><th>Phone</th><th>Role</th><th>Department</th><th>Status</th><th>Action</th></tr>
+                            </thead>
+                            <tbody id="employeesTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: ATTENDANCE MANAGEMENT -->
+            <div class="tab-pane" id="tab-attendance">
+                <div class="dashboard-header">
+                    <div>
+                        <h2>Attendance Tracking &amp; Monitoring</h2>
+                        <p class="text-muted m-0" style="font-size:13px;">Daily shift punch logs, employee check-ins and attendance history.</p>
+                    </div>
+                    <div class="header-controls">
+                        <button type="button" onclick="HRMSApp.openMarkAttendanceModal()" class="btn btn-primary rounded-pill px-4" style="font-size:13px; font-weight:600;">
+                            <i class="fas fa-user-clock me-1"></i> Mark Attendance
+                        </button>
+                    </div>
+                </div>
+                <div class="dashboard-cards">
+                    <div class="card-item card-green">
+                        <div class="card-label">Present Today</div>
+                        <div class="card-main-value metric-present-today">0</div>
+                        <div class="card-sub-values"><span>● Logged in shift today</span></div>
+                    </div>
+                    <div class="card-item card-orange">
+                        <div class="card-label">On Leave Today</div>
+                        <div class="card-main-value metric-leave-today">0</div>
+                        <div class="card-sub-values"><span>● Approved leave status</span></div>
+                    </div>
+                    <div class="card-item card-blue">
+                        <div class="card-label">Absent Today</div>
+                        <div class="card-main-value metric-absent-today">0</div>
+                        <div class="card-sub-values"><span>● Unexcused / No punch</span></div>
+                    </div>
+                </div>
+                <div class="employees-section">
+                    <div class="employees-header">
+                        <h6>Attendance Records Ledger</h6>
+                        <div class="employees-controls">
+                            <input type="text" class="search-box" id="attendanceSearchInput" placeholder="Filter employee...">
+                            <div class="d-inline-flex align-items-center gap-1">
+                                <input type="date" class="filter-btn" id="attendanceDateFilter" title="Filter attendance by date">
+                                <button type="button" class="btn btn-sm btn-outline-secondary py-1 px-2" id="clearAttendanceDateBtn" onclick="const f=document.getElementById('attendanceDateFilter'); if(f){f.value=''; f.dispatchEvent(new Event('change'));}" title="Clear Date Filter"><i class="fas fa-times"></i></button>
+                            </div>
+                            <select class="filter-btn" id="attendanceStatusFilter">
+                                <option value="all">All Status</option>
+                                <option value="Present">Present</option>
+                                <option value="Late">Late</option>
+                                <option value="Half-day">Half-day</option>
+                                <option value="On Leave">On Leave</option>
+                                <option value="Absent">Absent</option>
+                            </select>
+                            <button type="button" class="btn btn-sm btn-outline-secondary" id="resetAttendanceFiltersBtn" title="Reset Filters"><i class="fas fa-undo me-1"></i> Reset</button>
+                        </div>
+                    </div>
+                    <div class="table-responsive-wrapper">
+                        <table class="employees-table">
+                            <thead>
+                                <tr><th>Employee</th><th>Date</th><th>Check-In</th><th>Check-Out</th><th>Total Hours</th><th>Status</th><th>Action</th></tr>
+                            </thead>
+                            <tbody id="attendanceTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: LEAVE MANAGEMENT -->
+            <div class="tab-pane" id="tab-leave">
+                <div class="dashboard-header">
+                    <div>
+                        <h2>Leave Management &amp; Approvals</h2>
+                        <p class="text-muted m-0" style="font-size:13px;">Review, approve, or reject employee leave applications.</p>
+                    </div>
+                    <div class="header-controls">
+                        <button type="button" onclick="HRMSApp.openModal('modal-apply-leave')" class="btn btn-primary rounded-pill px-4" style="font-size:13px; font-weight:600;">
+                            <i class="fas fa-calendar-plus me-1"></i> Apply for Leave
+                        </button>
+                    </div>
+                </div>
+                <div class="dashboard-cards">
+                    <div class="card-item card-orange">
+                        <div class="card-label">Pending Approval Requests</div>
+                        <div class="card-main-value metric-pending-leaves">0</div>
+                        <div class="card-sub-values"><span>Awaiting action</span></div>
+                    </div>
+                    <div class="card-item card-blue">
+                        <div class="card-label">Standard Annual Quota</div>
+                        <div class="card-main-value">18 Days</div>
+                        <div class="card-sub-values"><span>Full-time organization policy</span></div>
+                    </div>
+                    <div class="card-item card-green">
+                        <div class="card-label">Sick Leave Quota</div>
+                        <div class="card-main-value">10 Days</div>
+                        <div class="card-sub-values"><span>Medical allowance</span></div>
+                    </div>
+                </div>
+                <div class="employees-section">
+                    <div class="employees-header">
+                        <h6>Leave Requests Queue</h6>
+                        <div class="employees-controls">
+                            <input type="text" class="search-box" id="leaveSearchInput" placeholder="Filter requests...">
+                            <select class="filter-btn" id="leaveStatusFilter">
+                                <option value="all">All Status</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Approved">Approved</option>
+                                <option value="Rejected">Rejected</option>
+                            </select>
+                            <button type="button" class="btn btn-sm btn-outline-secondary" id="resetLeaveFiltersBtn" title="Reset Filters"><i class="fas fa-undo me-1"></i> Reset</button>
+                        </div>
+                    </div>
+                    <div class="table-responsive-wrapper">
+                        <table class="employees-table">
+                            <thead><tr><th>Request ID</th><th>Applicant</th><th>Leave Type</th><th>Dates</th><th>Reason</th><th>Status</th><th>Action</th></tr></thead>
+                            <tbody id="leavesTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 5: PAYROLL MANAGEMENT -->
+            <div class="tab-pane" id="tab-payroll">
+                <div class="dashboard-header">
+                    <div>
+                        <h2>Payroll &amp; Compensation Ledger</h2>
+                        <p class="text-muted m-0" style="font-size:13px;">Salary distributions and employee monthly statements.</p>
+                    </div>
+                    <div class="header-controls">
+                        <button type="button" onclick="HRMSApp.openModal('modal-generate-payroll')" class="btn btn-primary rounded-pill px-4" style="font-size:13px; font-weight:600;">
+                            <i class="fas fa-calculator me-1"></i> Generate Payroll
+                        </button>
+                    </div>
+                </div>
+                <div class="dashboard-cards">
+                    <div class="card-item card-blue">
+                        <div class="card-label">Total Gross Payroll</div>
+                        <div class="card-main-value metric-payroll-cost">$0.00</div>
+                        <div class="card-sub-values"><span>160% of Basic Salary</span></div>
+                    </div>
+                    <div class="card-item card-green">
+                        <div class="card-label">Total Net Disbursed</div>
+                        <div class="card-main-value metric-net-disbursed">$0.00</div>
+                        <div class="card-sub-values"><span>138% of Basic Salary</span></div>
+                    </div>
+                    <div class="card-item card-orange">
+                        <div class="card-label">Statutory Deductions</div>
+                        <div class="card-main-value metric-tax-deductions">$0.00</div>
+                        <div class="card-sub-values"><span>PF &amp; TDS (22% of Basic)</span></div>
+                    </div>
+                </div>
+                <div class="employees-section">
+                    <div class="employees-header">
+                        <h6>Employee Payroll Ledger</h6>
+                        <div class="employees-controls">
+                            <input type="text" class="search-box" id="payrollSearchInput" placeholder="Search employee...">
+                            <select class="filter-btn" id="payrollMonthFilter">
+                                <option value="all">All Months</option>
+                                <option value="November 2026">November 2026</option>
+                                <option value="October 2026">October 2026</option>
+                                <option value="September 2026">September 2026</option>
+                            </select>
+                            <button type="button" class="btn btn-sm btn-outline-secondary" id="resetPayrollFiltersBtn" title="Reset Filters"><i class="fas fa-undo me-1"></i> Reset</button>
+                        </div>
+                    </div>
+                    <div class="table-responsive-wrapper">
+                        <table class="employees-table">
+                            <thead><tr><th>Employee ID</th><th>Name</th><th>Role</th><th>Base Salary</th><th>Allowances</th><th>Deductions</th><th>Net Pay</th><th>Status</th><th>Payslip</th></tr></thead>
+                            <tbody id="payrollTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 6: EMPLOYEE FEEDBACK -->
+            <div class="tab-pane" id="tab-feedback">
+                <div class="dashboard-header">
+                    <div>
+                        <h2>Employee Feedback &amp; Sentiments</h2>
+                        <p class="text-muted m-0" style="font-size:13px;">Anonymous team suggestions, culture reviews and ratings.</p>
+                    </div>
+                    <div class="header-controls">
+                        <select class="filter-btn me-2" id="feedbackCategoryFilter">
+                            <option value="all">All Categories</option>
+                            <option value="Workplace Culture">Workplace Culture</option>
+                            <option value="Facilities &amp; Tools">Facilities &amp; Tools</option>
+                            <option value="Learning &amp; Growth">Learning &amp; Growth</option>
+                            <option value="Management &amp; Leadership">Management &amp; Leadership</option>
+                        </select>
+                        <button type="button" class="btn btn-sm btn-outline-secondary" id="resetFeedbackFilterBtn" title="Reset Filter"><i class="fas fa-undo me-1"></i> Reset</button>
+                        <button type="button" onclick="HRMSApp.openModal('modal-feedback')" class="btn btn-primary rounded-pill px-4" style="font-size:13px; font-weight:600;">
+                            <i class="fas fa-pen-fancy me-1"></i> Submit Feedback
+                        </button>
+                    </div>
+                </div>
+                <div class="row g-4" id="feedbackCardsContainer">
+                </div>
+            </div>
+
+            <!-- TAB 7: COMPLAINT BOX -->
+            <div class="tab-pane" id="tab-complaints">
+                <div class="dashboard-header">
+                    <div>
+                        <h2>Grievance &amp; Dispute Management</h2>
+                        <p class="text-muted m-0" style="font-size:13px;">Confidential issue reporting and resolution tickets.</p>
+                    </div>
+                    <div class="header-controls">
+                        <button type="button" onclick="HRMSApp.openModal('modal-complaint')" class="btn btn-danger rounded-pill px-4" style="font-size:13px; font-weight:600;">
+                            <i class="fas fa-shield-alt me-1"></i> File Grievance
+                        </button>
+                    </div>
+                </div>
+                <div class="employees-section">
+                    <div class="employees-header">
+                        <h6>Confidential Ticket Queue</h6>
+                        <div class="employees-controls">
+                            <input type="text" class="search-box" id="complaintSearchInput" placeholder="Filter by ID, subject...">
+                            <select class="filter-btn" id="complaintStatusFilter">
+                                <option value="all">All Status</option>
+                                <option value="Pending">Pending</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Resolved">Resolved</option>
+                            </select>
+                            <button type="button" class="btn btn-sm btn-outline-secondary" id="resetComplaintFiltersBtn" title="Reset Filters"><i class="fas fa-undo me-1"></i> Reset</button>
+                        </div>
+                    </div>
+                    <div class="table-responsive-wrapper">
+                        <table class="employees-table">
+                            <thead><tr><th>Ticket ID</th><th>Category</th><th>Subject</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+                            <tbody id="complaintsTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- MODALS INCLUDED -->
+        <!-- Add Employee Modal -->
+    <div class="modal-overlay" id="modal-add-employee">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h5 class="fw-bold"><i class="fas fa-user-plus text-primary me-2"></i> Add New Employee</h5>
+                <button type="button" class="modal-close-btn" onclick="HRMSApp.closeModal('modal-add-employee')">&times;</button>
+            </div>
+            <form id="addEmployeeForm" novalidate>
+                <div class="modal-body">
+                    <div class="alert alert-danger py-2 px-3 d-none mb-3" id="addEmpErrorBox" role="alert" style="font-size:12.5px;"></div>
+                    <div class="alert alert-info py-2 px-3 mb-3" style="font-size:12px;">
+                        <i class="fas fa-shield-alt me-1"></i> <strong>Strict Constraints:</strong> ID format (EMP+digits), valid email, 10-15 digit phone, min $500 salary, and min 6-char password.
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-7">
+                            <label class="form-label fw-bold">Full Name <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="addEmpName" placeholder="e.g. Jordan Miller" pattern="^[A-Za-z\s.'-]{2,50}$" minlength="2" maxlength="50" required>
+                            <small class="text-muted" style="font-size:10.5px;">Letters &amp; spaces only (2-50 chars)</small>
+                        </div>
+                        <div class="col-md-5">
+                            <label class="form-label fw-bold">Employee ID</label>
+                            <input type="text" class="form-control" id="addEmpId" placeholder="EMP120130">
+                            <small class="text-muted" style="font-size:10.5px;">EMP + digits (or blank for auto)</small>
+                        </div>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Login Password <span class="text-danger">*</span></label>
+                            <input type="password" class="form-control" id="addEmpPass" minlength="6" placeholder="Min 6 characters" required>
+                            <small class="text-muted" style="font-size:10.5px;">Account login password (min 6 chars)</small>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Phone Number <span class="text-danger">*</span></label>
+                            <input type="tel" class="form-control" id="addEmpPhone" placeholder="+1 (555) 020-1234" required>
+                            <small class="text-muted" style="font-size:10.5px;">10 to 15 digits</small>
+                        </div>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-12">
+                            <label class="form-label fw-bold">Email Address <span class="text-danger">*</span></label>
+                            <input type="email" class="form-control" id="addEmpEmail" placeholder="jordan.miller@company.com" required>
+                            <small class="text-muted" style="font-size:10.5px;">Must be a unique, valid email</small>
+                        </div>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Designation / Role <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="addEmpRole" placeholder="e.g. Full Stack Developer" minlength="2" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Department <span class="text-danger">*</span></label>
+                            <select class="form-select" id="addEmpDept" required>
+                                <option value="Team Projects">Team Projects</option>
+                                <option value="Engineering">Engineering</option>
+                                <option value="Team Marketing">Team Marketing</option>
+                                <option value="HR &amp; Ops">HR &amp; Ops</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Monthly Basic Salary ($) <span class="text-danger">*</span></label>
+                            <input type="number" step="1" min="500" max="1000000" class="form-control" id="addEmpSalary" placeholder="e.g. 3500" value="3500" required>
+                            <small class="text-muted" style="font-size:10.5px;">Min $500.00</small>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Employment Status</label>
+                            <select class="form-select" id="addEmpStatus">
+                                <option value="Full-time">Full-time</option>
+                                <option value="Freelance">Freelance</option>
+                                <option value="Part-time">Part-time</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Joining Date <span class="text-danger">*</span></label>
+                        <input type="date" class="form-control" id="addEmpJoinDate" required>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-light rounded-pill px-4" onclick="HRMSApp.closeModal('modal-add-employee')">Cancel</button>
+                    <button type="submit" class="btn btn-primary rounded-pill px-4 fw-bold" id="btnSaveNewEmployee"><i class="fas fa-check me-1"></i> Save Employee</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+        <!-- Edit Employee Modal -->
+    <div class="modal-overlay" id="modal-edit-employee">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h5 class="fw-bold"><i class="fas fa-user-edit text-warning me-2"></i> Edit Employee Record</h5>
+                <button type="button" class="modal-close-btn" onclick="HRMSApp.closeModal('modal-edit-employee')">&times;</button>
+            </div>
+            <form id="editEmployeeForm" novalidate>
+                <input type="hidden" id="editEmpId">
+                <div class="modal-body">
+                    <div class="alert alert-danger py-2 px-3 d-none mb-3" id="editEmpErrorBox" role="alert" style="font-size:12.5px;"></div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-7">
+                            <label class="form-label fw-bold">Full Name <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="editEmpName" pattern="^[A-Za-z\s.'-]{2,50}$" minlength="2" required>
+                            <small class="text-muted" style="font-size:10.5px;">Letters &amp; spaces (2-50 chars)</small>
+                        </div>
+                        <div class="col-md-5">
+                            <label class="form-label fw-bold">Employee ID</label>
+                            <input type="text" class="form-control bg-light fw-bold" id="editEmpIdDisplay" readonly>
+                            <small class="text-muted" style="font-size:10.5px;">Read-only identifier</small>
+                        </div>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Login Password</label>
+                            <input type="password" class="form-control" id="editEmpPass" minlength="6" placeholder="Leave blank to keep existing">
+                            <small class="text-muted" style="font-size:10.5px;">Min 6 chars if updating</small>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Phone Number <span class="text-danger">*</span></label>
+                            <input type="tel" class="form-control" id="editEmpPhone" required>
+                            <small class="text-muted" style="font-size:10.5px;">10 to 15 digits</small>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Email Address <span class="text-danger">*</span></label>
+                        <input type="email" class="form-control" id="editEmpEmail" required>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Designation <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="editEmpRole" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Department</label>
+                            <select class="form-select" id="editEmpDept">
+                                <option value="Team Projects">Team Projects</option>
+                                <option value="Engineering">Engineering</option>
+                                <option value="Team Marketing">Team Marketing</option>
+                                <option value="HR &amp; Ops">HR &amp; Ops</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Monthly Basic Salary ($) <span class="text-danger">*</span></label>
+                            <input type="number" step="1" min="500" max="1000000" class="form-control" id="editEmpSalary" required>
+                            <small class="text-muted" style="font-size:10.5px;">Min $500.00</small>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Employment Status</label>
+                            <select class="form-select" id="editEmpStatus">
+                                <option value="Full-time">Full-time</option>
+                                <option value="Freelance">Freelance</option>
+                                <option value="Part-time">Part-time</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Joining Date</label>
+                        <input type="date" class="form-control" id="editEmpJoinDate">
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-light rounded-pill px-4" onclick="HRMSApp.closeModal('modal-edit-employee')">Cancel</button>
+                    <button type="submit" class="btn btn-warning rounded-pill px-4 fw-bold" id="btnUpdateEmployee"><i class="fas fa-save me-1"></i> Update Employee</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-overlay" id="modal-delete-confirm">
+        <div class="modal-dialog modal-sm text-center">
+            <div class="modal-header">
+                <h5 style="color:#ff6b6b;"><i class="fas fa-exclamation-triangle me-2"></i> Delete Employee</h5>
+                <button type="button" class="modal-close-btn" onclick="HRMSApp.closeModal('modal-delete-confirm')">&times;</button>
+            </div>
+            <div class="modal-body text-center">
+                <p style="font-size:13.5px; color:#475569;" id="deleteEmpNamePrompt">Are you sure you want to remove this employee record?</p>
+            </div>
+            <div class="modal-footer justify-content-center border-0">
+                <button type="button" class="btn btn-light rounded-pill px-4" onclick="HRMSApp.closeModal('modal-delete-confirm')">Cancel</button>
+                <button type="button" class="btn btn-danger rounded-pill px-4" id="btnConfirmDeleteEmployee" onclick="HRMSApp.handleConfirmDeleteEmployee()">Yes, Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Employee Detail Modal -->
+    <div class="modal-overlay" id="modal-emp-detail">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h5><i class="fas fa-id-card text-primary me-2"></i> Employee Profile Overview</h5>
+                <button type="button" class="modal-close-btn" onclick="HRMSApp.closeModal('modal-emp-detail')">&times;</button>
+            </div>
+            <div class="modal-body text-center py-4">
+                <div class="employee-avatar mx-auto mb-3" id="viewEmpAvatar" style="width:64px; height:64px; font-size:22px;">HN</div>
+                <h5 class="fw-bold m-0" id="viewEmpName">Hazel Nutt</h5>
+                <p class="text-muted" style="font-size:13px;" id="viewEmpRoleDept">Lead UIUX Designer • Team Projects</p>
+                <span class="status-badge status-full-time mb-3" id="viewEmpStatus">● Full-time Active</span>
+                <div class="row g-2 text-start bg-light p-3 rounded mt-2" style="font-size:13px;">
+                    <div class="col-6 text-muted">Employee ID:</div><div class="col-6 fw-bold" id="viewEmpId">EMP120124</div>
+                    <div class="col-6 text-muted">Email:</div><div class="col-6 fw-bold" id="viewEmpEmail">hazelnut@mail.com</div>
+                    <div class="col-6 text-muted">Phone:</div><div class="col-6 fw-bold" id="viewEmpPhone">+1 (555) 234-5678</div>
+                    <div class="col-6 text-muted">Basic Monthly Salary:</div><div class="col-6 fw-bold text-success" id="viewEmpSalary">$3,480 /mo</div>
+                    <div class="col-6 text-muted">Join Date:</div><div class="col-6 fw-bold" id="viewEmpJoinDate">Jan 12, 2023</div>
+                    <div class="col-6 text-muted">Leave Balances:</div><div class="col-6 fw-bold text-primary" id="viewEmpLeaves">14 Annual | 8 Sick | 5 Casual</div>
+                </div>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-primary rounded-pill w-100" onclick="HRMSApp.closeModal('modal-emp-detail')">Close Profile</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mark Attendance Modal -->
+    <div class="modal-overlay" id="modal-mark-attendance">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h5 id="markAttModalTitle"><i class="fas fa-user-clock text-primary me-2"></i> Mark Attendance</h5>
+                <button type="button" class="modal-close-btn" onclick="HRMSApp.closeModal('modal-mark-attendance')">&times;</button>
+            </div>
+            <form id="markAttendanceForm" novalidate>
+                <input type="hidden" id="attEditId">
+                <div class="modal-body">
+                    <div class="alert alert-danger py-2 px-3 d-none mb-3" id="attErrorBox" role="alert" style="font-size:12.5px;"></div>
+                    <div class="mb-3">
+                        <label class="form-label">Select Employee <span class="text-danger">*</span></label>
+                        <select class="form-select" id="attEmpSelect" required></select>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6"><label class="form-label">Attendance Date <span class="text-danger">*</span></label><input type="date" class="form-control" id="attDate" required></div>
+                        <div class="col-6"><label class="form-label">Status <span class="text-danger">*</span></label><select class="form-select" id="attStatus" required><option value="Present">Present</option><option value="Late">Late</option><option value="Half-day">Half-day</option><option value="On Leave">On Leave</option><option value="Absent">Absent</option></select></div>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6"><label class="form-label">Check-In Time</label><input type="time" class="form-control" id="attCheckIn" value="09:00"></div>
+                        <div class="col-6"><label class="form-label">Check-Out Time</label><input type="time" class="form-control" id="attCheckOut" value="17:30"></div>
+                    </div>
+                    <small class="text-muted d-block">Check-out time must be later than check-in time. Duplicate employee entries on the same date are rejected when adding.</small>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-light rounded-pill px-4" onclick="HRMSApp.closeModal('modal-mark-attendance')">Cancel</button>
+                    <button type="submit" class="btn btn-primary rounded-pill px-4" id="btnSaveAttendance">Save Attendance</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Apply Leave Modal -->
+    <div class="modal-overlay" id="modal-apply-leave">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h5><i class="fas fa-calendar-plus text-warning me-2"></i> Apply for Leave</h5>
+                <button type="button" class="modal-close-btn" onclick="HRMSApp.closeModal('modal-apply-leave')">&times;</button>
+            </div>
+            <form id="applyLeaveForm" novalidate>
+                <div class="modal-body">
+                    <div class="alert alert-danger py-2 px-3 d-none mb-3" id="leaveErrorBox" role="alert" style="font-size:12.5px;"></div>
+                    <div class="mb-3"><label class="form-label">Applicant Employee <span class="text-danger">*</span></label><select class="form-select" id="leaveEmpSelect" required></select></div>
+                    <div class="mb-3"><label class="form-label">Leave Type <span class="text-danger">*</span></label><select class="form-select" id="leaveTypeSelect" required><option value="Annual Leave">Annual Paid Leave</option><option value="Sick Leave">Sick Leave</option><option value="Casual Leave">Casual / Personal Leave</option></select></div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6"><label class="form-label">Start Date <span class="text-danger">*</span></label><input type="date" class="form-control" id="leaveStartDate" required></div>
+                        <div class="col-6"><label class="form-label">End Date <span class="text-danger">*</span></label><input type="date" class="form-control" id="leaveEndDate" required></div>
+                    </div>
+                    <div class="mb-3"><label class="form-label">Reason for Request <span class="text-danger">*</span></label><textarea class="form-control" id="leaveReasonText" rows="3" required></textarea></div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-light rounded-pill px-4" onclick="HRMSApp.closeModal('modal-apply-leave')">Cancel</button>
+                    <button type="submit" class="btn btn-primary rounded-pill px-4" id="btnSubmitLeave">Submit Request</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Reject Leave Modal -->
+    <div class="modal-overlay" id="modal-reject-leave">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-header">
+                <h5 class="text-danger"><i class="fas fa-times-circle me-2"></i> Reject Leave Request</h5>
+                <button type="button" class="modal-close-btn" onclick="HRMSApp.closeModal('modal-reject-leave')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-danger py-2 px-3 d-none mb-2" id="rejectLeaveErrorBox" role="alert" style="font-size:12px;"></div>
+                <p class="text-muted mb-2" style="font-size:12.5px;" id="rejectLeaveInfo">Provide reason for rejection:</p>
+                <div class="mb-3">
+                    <label class="form-label fw-bold" style="font-size:12px;">Rejection Reason <span class="text-danger">*</span></label>
+                    <textarea class="form-control" id="rejectReasonInput" rows="3" placeholder="Explain rejection reason..." required></textarea>
+                </div>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-light rounded-pill px-3" onclick="HRMSApp.closeModal('modal-reject-leave')">Cancel</button>
+                <button type="button" class="btn btn-danger rounded-pill px-4" id="btnConfirmRejectLeave">Confirm Rejection</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Generate Payroll Modal -->
+    <div class="modal-overlay" id="modal-generate-payroll">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h5><i class="fas fa-calculator text-primary me-2"></i> Generate Monthly Payroll</h5>
+                <button type="button" class="modal-close-btn" onclick="HRMSApp.closeModal('modal-generate-payroll')">&times;</button>
+            </div>
+            <form id="generatePayrollForm" novalidate>
+                <div class="modal-body">
+                    <div class="alert alert-danger py-2 px-3 d-none mb-3" id="payrollErrorBox" role="alert" style="font-size:12.5px;"></div>
+                    <div class="mb-3"><label class="form-label">Employee <span class="text-danger">*</span></label><select class="form-select" id="payrollEmpSelect" required></select></div>
+                    <div class="mb-3"><label class="form-label">Payroll Period <span class="text-danger">*</span></label><select class="form-select" id="payrollMonthInput" required><option value="November 2026">November 2026</option><option value="October 2026">October 2026</option><option value="September 2026">September 2026</option></select></div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-light rounded-pill px-4" onclick="HRMSApp.closeModal('modal-generate-payroll')">Cancel</button>
+                    <button type="submit" class="btn btn-primary rounded-pill px-4" id="btnSubmitGeneratePayroll">Generate Statement</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Payslip Modal -->
+    <div class="modal-overlay" id="modal-payslip">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-header">
+                <h5><i class="fas fa-file-invoice text-success me-2"></i> Monthly Salary Statement</h5>
+                <button type="button" class="modal-close-btn" onclick="HRMSApp.closeModal('modal-payslip')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="payslip-sheet">
+                    <div class="d-flex justify-content-between align-items-center pb-3 mb-3 border-bottom">
+                        <div>
+                            <h5 class="fw-bold m-0 text-dark">EMPLOYEE &amp; HR MANAGEMENT DIVISION</h5>
+                            <span class="text-muted" style="font-size:12px;">Period: <strong id="slipPeriod">October 2026</strong></span>
+                        </div>
+                        <div class="text-end"><span class="badge bg-success-subtle text-success px-3 py-2 fw-bold">DISBURSED</span></div>
+                    </div>
+                    <div class="row mb-3 g-2 bg-light p-3 rounded" style="font-size:13px;">
+                        <div class="col-6"><div><strong>Employee Name:</strong> <span id="slipEmpName"></span></div><div><strong>Employee ID:</strong> <span id="slipEmpId"></span></div></div>
+                        <div class="col-6"><div><strong>Designation:</strong> <span id="slipRole"></span></div><div><strong>Department:</strong> <span id="slipDept"></span></div></div>
+                    </div>
+                    <div class="row g-4 mb-3" style="font-size:13px;">
+                        <div class="col-6">
+                            <h6 class="fw-bold text-success border-bottom pb-1">Earnings (+)</h6>
+                            <div class="d-flex justify-content-between py-1"><span>Basic Salary:</span><strong id="slipBasic"></strong></div>
+                            <div class="d-flex justify-content-between py-1"><span>HRA (40%):</span><strong id="slipHra"></strong></div>
+                            <div class="d-flex justify-content-between py-1"><span>Special Allowance (20%):</span><strong id="slipSpecial"></strong></div>
+                            <div class="d-flex justify-content-between pt-2 border-top fw-bold text-success"><span>Total Gross:</span><strong id="slipGross"></strong></div>
+                        </div>
+                        <div class="col-6">
+                            <h6 class="fw-bold text-danger border-bottom pb-1">Deductions (-)</h6>
+                            <div class="d-flex justify-content-between py-1"><span>Provident Fund (PF 12%):</span><strong id="slipPf"></strong></div>
+                            <div class="d-flex justify-content-between py-1"><span>Income Tax TDS (10%):</span><strong id="slipTax"></strong></div>
+                            <div class="d-flex justify-content-between pt-2 border-top fw-bold text-danger"><span>Total Deductions:</span><strong id="slipDeductions"></strong></div>
+                        </div>
+                    </div>
+                    <div class="p-3 bg-primary-subtle text-primary rounded d-flex justify-content-between align-items-center">
+                        <span class="fw-bold">Net Take-Home Salary:</span>
+                        <span class="fs-4 fw-bold" id="slipNet"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-secondary rounded-pill px-4" onclick="HRMSApp.closeModal('modal-payslip')">Close Statement</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Feedback Modal -->
+    <div class="modal-overlay" id="modal-feedback">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h5><i class="fas fa-comment-dots text-primary me-2"></i> Submit Feedback</h5>
+                <button type="button" class="modal-close-btn" onclick="HRMSApp.closeModal('modal-feedback')">&times;</button>
+            </div>
+            <form id="feedbackForm" novalidate>
+                <div class="modal-body">
+                    <div class="alert alert-danger py-2 px-3 d-none mb-3" id="feedbackErrorBox" role="alert" style="font-size:12.5px;"></div>
+                    <div class="mb-3"><label class="form-label">Category <span class="text-danger">*</span></label><select class="form-select" id="feedbackCategorySelect" required><option value="Workplace Culture">Workplace Culture</option><option value="Facilities &amp; Tools">Facilities &amp; Tools</option><option value="Learning &amp; Growth">Learning &amp; Growth</option><option value="Management &amp; Leadership">Management &amp; Leadership</option></select></div>
+                    <div class="mb-3"><label class="form-label">Rating</label><select class="form-select" id="feedbackRatingSelect"><option value="5">⭐⭐⭐⭐⭐ 5 Stars</option><option value="4">⭐⭐⭐⭐ 4 Stars</option><option value="3">⭐⭐⭐ 3 Stars</option><option value="2">⭐⭐ 2 Stars</option><option value="1">⭐ 1 Star</option></select></div>
+                    <div class="mb-3"><label class="form-label">Message <span class="text-danger">*</span></label><textarea class="form-control" id="feedbackMessageText" rows="3" required></textarea></div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-light rounded-pill px-4" onclick="HRMSApp.closeModal('modal-feedback')">Cancel</button>
+                    <button type="submit" class="btn btn-primary rounded-pill px-4" id="btnSubmitFeedback">Submit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Complaint Modal -->
+    <div class="modal-overlay" id="modal-complaint">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h5><i class="fas fa-shield-alt text-danger me-2"></i> File Confidential Grievance</h5>
+                <button type="button" class="modal-close-btn" onclick="HRMSApp.closeModal('modal-complaint')">&times;</button>
+            </div>
+            <form id="complaintForm" novalidate>
+                <div class="modal-body">
+                    <div class="alert alert-danger py-2 px-3 d-none mb-3" id="complaintErrorBox" role="alert" style="font-size:12.5px;"></div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-7">
+                            <label class="form-label">Category <span class="text-danger">*</span></label>
+                            <select class="form-select" id="complaintCategorySelect" required><option value="IT &amp; Access">IT &amp; Access</option><option value="Payroll &amp; Allowance">Payroll &amp; Allowance</option><option value="Workplace Facilities">Workplace Facilities</option><option value="HR Policy &amp; Code of Conduct">HR Policy &amp; Code of Conduct</option></select>
+                        </div>
+                        <div class="col-5">
+                            <label class="form-label">Priority</label>
+                            <select class="form-select" id="complaintPrioritySelect"><option value="Low">Low</option><option value="Medium" selected>Medium</option><option value="High">High</option></select>
+                        </div>
+                    </div>
+                    <div class="mb-3"><label class="form-label">Subject <span class="text-danger">*</span></label><input type="text" class="form-control" id="complaintSubjectInput" required></div>
+                    <div class="mb-3"><label class="form-label">Description <span class="text-danger">*</span></label><textarea class="form-control" id="complaintDescText" rows="3" required></textarea></div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-light rounded-pill px-4" onclick="HRMSApp.closeModal('modal-complaint')">Cancel</button>
+                    <button type="submit" class="btn btn-danger rounded-pill px-4" id="btnSubmitComplaint">Submit Ticket</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Update Complaint Modal -->
+    <div class="modal-overlay" id="modal-update-complaint">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h5><i class="fas fa-edit text-primary me-2"></i> Update Grievance Ticket</h5>
+                <button type="button" class="modal-close-btn" onclick="HRMSApp.closeModal('modal-update-complaint')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-2 text-muted" style="font-size:12px;">Ticket ID: <strong id="complaintModalId" class="text-dark"></strong></div>
+                <div class="mb-3 fw-bold" style="font-size:13.5px;" id="complaintModalSubject"></div>
+                <div class="mb-3">
+                    <label class="form-label">Status</label>
+                    <select class="form-select" id="complaintStatusSelect">
+                        <option value="Pending">Pending</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Resolved">Resolved</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Resolution / Action Note</label>
+                    <textarea class="form-control" id="complaintResolutionText" rows="3"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-light rounded-pill px-4" onclick="HRMSApp.closeModal('modal-update-complaint')">Cancel</button>
+                <button type="button" class="btn btn-primary rounded-pill px-4" id="btnSaveComplaintStatus">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Action Modal -->
+    <div class="modal-overlay" id="modal-confirm-action">
+        <div class="modal-dialog modal-sm text-center">
+            <div class="modal-header">
+                <h5 id="confirmActionTitle" class="text-danger"><i class="fas fa-exclamation-triangle me-2"></i> Confirm Action</h5>
+                <button type="button" class="modal-close-btn" onclick="HRMSApp.closeModal('modal-confirm-action')">&times;</button>
+            </div>
+            <div class="modal-body text-center">
+                <p style="font-size:13.5px; color:#475569;" id="confirmActionMessage">Are you sure you want to proceed?</p>
+            </div>
+            <div class="modal-footer justify-content-center border-0">
+                <button type="button" class="btn btn-light rounded-pill px-4" onclick="HRMSApp.closeModal('modal-confirm-action')">Cancel</button>
+                <button type="button" class="btn btn-danger rounded-pill px-4" id="btnConfirmActionOk">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Profile Modal -->
+    <div class="modal-overlay" id="modal-user-profile">
+        <div class="modal-dialog">
+            <div class="modal-header border-0 pb-0">
+                <button type="button" class="modal-close-btn ms-auto" onclick="HRMSApp.closeModal('modal-user-profile')">&times;</button>
+            </div>
+            <div class="modal-body text-center pt-0 px-4 pb-4">
+                <div class="user-avatar mx-auto mb-3" style="width:72px; height:72px; font-size:26px; background:linear-gradient(135deg, #10b981, #059669);">ER</div>
+                <h5 class="fw-bold mb-0 sidebar-user-name">Elena Rostova</h5>
+                <span class="admin-badge my-2 d-inline-block" style="background:linear-gradient(135deg, #10b981, #059669);"><i class="fas fa-user-check" style="font-size:9px;"></i> HR Specialist</span>
+                <p class="text-muted mb-3" style="font-size:12px;">elenar@mail.com • Employee ID: <strong>EMP120129</strong></p>
+                <div class="d-grid gap-2">
+                    <a href="login.html" class="btn btn-outline-danger btn-sm rounded-pill logout-btn"><i class="fas fa-sign-out-alt me-1"></i> Sign Out</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications Modal -->
+    <div class="modal-overlay" id="modal-notifications">
+        <div class="modal-dialog" style="max-width:460px;">
+            <div class="modal-header">
+                <div>
+                    <h5 class="m-0 fw-bold"><i class="fas fa-bell text-warning me-2"></i> Notifications</h5>
+                    <span class="text-muted" style="font-size:12px;">Operational Updates &amp; Alerts</span>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <button type="button" class="btn btn-xs btn-outline-secondary rounded-pill" onclick="HRMSApp.clearNotifications()" style="font-size:11px; padding:3px 10px;" title="Mark All as Read"><i class="fas fa-check-double me-1"></i>Read All</button>
+                    <button type="button" class="modal-close-btn" onclick="HRMSApp.closeModal('modal-notifications')">&times;</button>
+                </div>
+            </div>
+            <div class="modal-body p-0" id="notificationsList">
+                <!-- Populated dynamically by HRMSApp.renderNotifications() -->
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-secondary rounded-pill px-4" onclick="HRMSApp.closeModal('modal-notifications')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Calendar Modal -->
+    <div class="modal-overlay" id="modal-calendar-view">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-header">
+                <div>
+                    <h5 class="fw-bold"><i class="fas fa-calendar-alt text-primary me-2"></i> Company Calendar</h5>
+                    <span class="text-muted" style="font-size:12px;" id="calendarMonthTitle">Current Month</span>
+                </div>
+                <button type="button" class="modal-close-btn" onclick="HRMSApp.closeModal('modal-calendar-view')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="calendar-grid-header"><div>SUN</div><div>MON</div><div>TUE</div><div>WED</div><div>THU</div><div>FRI</div><div>SAT</div></div>
+                <div class="calendar-grid-days" id="calendarGridDays">
+                    <!-- Populated dynamically by HRMSApp.renderCompanyCalendar() -->
+                </div>
+                <div class="d-flex flex-wrap gap-3 mt-3 pt-2 border-top" style="font-size:11.5px;">
+                    <span><span class="badge bg-primary me-1">Today</span> Current Date</span>
+                    <span><span class="badge bg-success me-1">Payroll</span> 25th Salary Disbursement</span>
+                    <span><span class="badge bg-warning text-dark me-1">Leave</span> Approved Staff Leave</span>
+                    <span><span class="badge bg-danger me-1">Holiday</span> Weekend / Public Holiday</span>
+                </div>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-secondary rounded-pill px-4" onclick="HRMSApp.closeModal('modal-calendar-view')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Modal -->
+    <div class="modal-overlay" id="modal-export">
+        <div class="modal-dialog" style="max-width:500px;">
+            <div class="modal-header">
+                <h5 class="fw-bold mb-0"><i class="fas fa-file-export text-primary me-2"></i> Export Data Center</h5>
+                <button type="button" class="modal-close-btn" onclick="HRMSApp.closeModal('modal-export')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="text-muted small mb-3">Download HR records in CSV or JSON format.</p>
+                <div class="d-grid gap-2">
+                    <div class="d-flex justify-content-between align-items-center border rounded-3 p-3">
+                        <div>
+                            <h6 class="fw-bold mb-1" style="font-size:13.5px;"><i class="fas fa-users text-primary me-2"></i> Employees Directory</h6>
+                            <small class="text-muted">All active staff profiles and roles</small>
+                        </div>
+                        <div class="d-flex gap-1">
+                            <button type="button" class="btn btn-sm btn-outline-primary" onclick="HRMSApp.exportData('employees', 'csv')">CSV</button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="HRMSApp.exportData('employees', 'json')">JSON</button>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center border rounded-3 p-3">
+                        <div>
+                            <h6 class="fw-bold mb-1" style="font-size:13.5px;"><i class="fas fa-clock text-success me-2"></i> Attendance Records</h6>
+                            <small class="text-muted">Check-in, check-out, and hours logged</small>
+                        </div>
+                        <div class="d-flex gap-1">
+                            <button type="button" class="btn btn-sm btn-outline-success" onclick="HRMSApp.exportData('attendance', 'csv')">CSV</button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="HRMSApp.exportData('attendance', 'json')">JSON</button>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center border rounded-3 p-3">
+                        <div>
+                            <h6 class="fw-bold mb-1" style="font-size:13.5px;"><i class="fas fa-calendar-check text-warning me-2"></i> Leave Ledger</h6>
+                            <small class="text-muted">Submitted and processed leave requests</small>
+                        </div>
+                        <div class="d-flex gap-1">
+                            <button type="button" class="btn btn-sm btn-outline-warning" onclick="HRMSApp.exportData('leaves', 'csv')">CSV</button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="HRMSApp.exportData('leaves', 'json')">JSON</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-secondary rounded-pill px-4" onclick="HRMSApp.closeModal('modal-export')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Team Directory Modal -->
+    <div class="modal-overlay" id="modal-quick-team">
+        <div class="modal-dialog modal-lg" style="max-width:700px;">
+            <div class="modal-header">
+                <div>
+                    <h5 class="fw-bold mb-0"><i class="fas fa-users text-primary me-2"></i> Quick Team Directory</h5>
+                    <small class="text-muted">Immediate organization roster glance</small>
+                </div>
+                <button type="button" class="modal-close-btn" onclick="HRMSApp.closeModal('modal-quick-team')">&times;</button>
+            </div>
+            <div class="modal-body p-0">
+                <div class="table-responsive-wrapper" style="max-height:420px; overflow-y:auto;">
+                    <table class="employees-table mb-0">
+                        <thead>
+                            <tr><th>Staff Member</th><th>ID</th><th>Department</th><th>Status</th><th>Action</th></tr>
+                        </thead>
+                        <tbody id="quickTeamTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer border-0 d-flex justify-content-between">
+                <button type="button" class="btn btn-outline-primary rounded-pill btn-sm" onclick="HRMSApp.closeModal('modal-quick-team'); const r=document.getElementById('radio-employees'); if(r) r.checked=true;">Open Full Employee Directory &rarr;</button>
+                <button type="button" class="btn btn-secondary rounded-pill px-4" onclick="HRMSApp.closeModal('modal-quick-team')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="js/vendor/bootstrap.bundle.min.js"></script>
+    <!-- App Architecture Scripts -->
+    <script src="js/storage.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Guard route: Admin or HR allowed
+        HRMSAuth.requireAuth(['admin', 'hr']);
+    </script>
+</body>
+</html>

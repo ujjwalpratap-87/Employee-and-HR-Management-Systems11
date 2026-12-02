@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Portal — HR Management System</title>
+    <!-- FontAwesome 6 Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+    <!-- Shared Dashboard CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Admin & Employee Shared CSS -->
+    <link rel="stylesheet" href="css/admin.css">
+    <!-- Pure CSS Component Suite -->
+    <link rel="stylesheet" href="css/pure-components.css">
+</head>
+<body>
+
+    <!-- ==========================================================================
+         RADIO BUTTONS FOR TAB SWITCHING
+         ========================================================================== -->
+    <input type="radio" name="emp-tab" id="radio-dashboard" class="tab-radio" checked>
+    <input type="radio" name="emp-tab" id="radio-my-profile" class="tab-radio">
+    <input type="radio" name="emp-tab" id="radio-attendance" class="tab-radio">
+    <input type="radio" name="emp-tab" id="radio-leave" class="tab-radio">
+    <input type="radio" name="emp-tab" id="radio-payslip" class="tab-radio">
+    <input type="radio" name="emp-tab" id="radio-feedback" class="tab-radio">
+    <input type="radio" name="emp-tab" id="radio-complaints" class="tab-radio">
+
+    <!-- ==========================================================================
+         SIDEBAR — Employee Self-Service View (Warm Espresso Theme)
+         ========================================================================== -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-logo" style="background:linear-gradient(135deg, #f59e0b, #d97706);">O</div>
+            <div class="brand-title">
+                <h6>Employee &amp; HR Management</h6>
+                <span>SELF-SERVICE PORTAL</span>
+            </div>
+        </div>
+
+        <!-- Employee User Card -->
+        <div class="sidebar-user-card">
+            <div class="sidebar-user-avatar emp-avatar emp-avatar-text" style="background:linear-gradient(135deg, #f59e0b, #d97706);">HN</div>
+            <div class="sidebar-user-info">
+                <div class="sidebar-user-name emp-name-text">Hazel Nutt</div>
+                <div class="sidebar-user-role emp-role-text" style="color: rgba(255,255,255,0.7); font-size:11px;">Lead UIUX Designer</div>
+            </div>
+        </div>
+
+        <div class="sidebar-menu">
+            <ul style="list-style:none; padding:0; margin:0;">
+                <li class="nav-item">
+                    <label class="menu-item label-tab-dashboard" for="radio-dashboard">
+                        <i class="fas fa-th-large"></i>
+                        My Dashboard
+                    </label>
+                </li>
+                <li class="nav-item">
+                    <label class="menu-item label-tab-my-profile" for="radio-my-profile">
+                        <i class="fas fa-user-circle"></i>
+                        My Profile
+                    </label>
+                </li>
+                <li class="nav-item">
+                    <label class="menu-item label-tab-attendance" for="radio-attendance">
+                        <i class="fas fa-clock"></i>
+                        My Attendance
+                    </label>
+                </li>
+                <li class="nav-item">
+                    <label class="menu-item label-tab-leave" for="radio-leave">
+                        <i class="fas fa-calendar-check"></i>
+                        Leave Management
+                    </label>
+                </li>
+                <li class="nav-item">
+                    <label class="menu-item label-tab-payslip" for="radio-payslip">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                        My Payslip
+                    </label>
+                </li>
+                <li class="nav-item">
+                    <label class="menu-item label-tab-feedback" for="radio-feedback">
+                        <i class="fas fa-comment-dots"></i>
+                        Feedback
+                    </label>
+                </li>
+                <li class="nav-item">
+                    <label class="menu-item label-tab-complaints" for="radio-complaints">
+                        <i class="fas fa-shield-alt"></i>
+                        Complaint Box
+                    </label>
+                </li>
+
+                <!-- Account -->
+                <div class="menu-category">Account</div>
+                <li class="nav-item">
+                    <a class="menu-item logout-btn" href="login.html" data-action="logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Logout
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </aside>
+
+    <!-- ==========================================================================
+         MAIN CONTENT AREA
+         ========================================================================== -->
+    <div class="main-content">
+        <!-- TOP HEADER -->
+        <header class="top-header">
+            <div class="header-left">
+                <!-- Mobile Hamburger Drawer Toggle -->
+                <button type="button" class="mobile-sidebar-toggle" id="mobileSidebarToggle" aria-label="Toggle Navigation">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="header-title">Employee Portal</div>
+                <div class="header-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="globalHeaderSearch" class="global-header-search" placeholder="Search leaves, payslips, grievances...">
+                </div>
+            </div>
+
+            <div class="header-right">
+                <div class="header-icons">
+                    <button type="button" class="header-icon-btn" onclick="HRMSApp.openModal('modal-calendar-view')" title="Company Calendar" aria-label="Company Calendar">
+                        <i class="fas fa-calendar-alt"></i>
+                    </button>
+                    <button type="button" class="header-icon-btn position-relative" id="btnNotificationsBell" onclick="HRMSApp.openModal('modal-notifications')" title="Notifications" aria-label="Notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="header-icon-badge" id="empNotificationBadge">0</span>
+                    </button>
+                </div>
+
+                <!-- Employee Profile Anchor -->
+                <button type="button" class="user-profile" onclick="HRMSApp.openModal('modal-user-profile')" style="cursor:pointer;">
+                    <div class="user-avatar emp-avatar-text" style="background: linear-gradient(135deg, #f59e0b, #d97706);">HN</div>
+                    <div class="user-info">
+                        <h6 class="emp-name-text">Hazel Nutt</h6>
+                        <p>● Active Now</p>
+                    </div>
+                </button>
+            </div>
+        </header>
+
+        <!-- DASHBOARD CONTAINER & TAB PANES -->
+        <div class="dashboard-container">
+
+            <!-- ================================================================
+                 TAB 1: MY DASHBOARD
+                 ================================================================ -->
+            <div class="tab-pane" id="tab-dashboard">
+                <div class="dashboard-header">
+                    <h2 id="empWelcomeGreeting">Welcome back, Hazel! 👋</h2>
+                    <div class="header-controls">
+                        <button type="button" onclick="HRMSApp.openModal('modal-calendar-view')" class="date-range border-0" style="cursor:pointer;">
+                            <i class="far fa-calendar-alt text-primary"></i> <span id="header-date-range-text">Today</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Employee Mode Banner -->
+                <div class="employee-mode-banner">
+                    <i class="fas fa-user-check"></i>
+                    Employee Self-Service Portal — You can view your personal metrics, apply for leaves, access your payslips and file grievances.
+                </div>
+
+                <!-- Personal Stats Cards -->
+                <div class="dashboard-cards">
+                    <div class="card-item card-orange">
+                        <div class="card-label">My Attendance Rate</div>
+                        <div class="card-main-value emp-att-rate-val" id="empAttendanceRateVal">0%</div>
+                        <div class="card-sub-values">
+                            <span style="color:#10b981; font-weight:700;"><div class="icon">▲</div> <span class="emp-days-present-val" id="empDaysPresentVal">0 / 0 days</span></span>
+                        </div>
+                    </div>
+                    <div class="card-item card-blue">
+                        <div class="card-label">Annual Leave Balance</div>
+                        <div class="card-main-value"><span class="emp-annual-leave-bal" id="empAnnualLeaveBal">0</span> Days</div>
+                        <div class="card-sub-values">
+                            <span><div class="icon">+</div> Annual Leave Remaining</span>
+                        </div>
+                    </div>
+                    <div class="card-item card-green">
+                        <div class="card-label">Hours Logged (Tracked)</div>
+                        <div class="card-main-value" id="empTotalHoursVal">0 hrs</div>
+                        <div class="card-sub-values">
+                            <span><div class="icon">●</div> <span id="empPunctualityNote">Based on recorded shifts</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions & Personal Summary -->
+                <div class="charts-section" style="grid-template-columns: 1fr 1fr;">
+                    <!-- Quick Actions Card -->
+                    <div class="chart-card">
+                        <h6>Quick Actions</h6>
+                        <div class="d-grid gap-2 mt-3">
+                            <button type="button" onclick="HRMSApp.openModal('modal-apply-leave')" class="btn btn-primary rounded-pill text-start px-3 py-2">
+                                <i class="fas fa-calendar-plus me-2 text-warning"></i> Apply for Leave
+                            </button>
+                            <label for="radio-payslip" class="btn btn-outline-primary rounded-pill text-start px-3 py-2" style="cursor:pointer;">
+                                <i class="fas fa-file-invoice-dollar me-2 text-success"></i> View My Payslip
+                            </label>
+                            <button type="button" onclick="HRMSApp.openModal('modal-feedback')" class="btn btn-outline-secondary rounded-pill text-start px-3 py-2">
+                                <i class="fas fa-comment-dots me-2 text-primary"></i> Submit Feedback
+                            </button>
+                            <button type="button" onclick="HRMSApp.openModal('modal-complaint')" class="btn btn-outline-danger rounded-pill text-start px-3 py-2">
+                                <i class="fas fa-shield-alt me-2 text-danger"></i> File Grievance Ticket
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- My Leave & Payroll Snapshot -->
+                    <div class="performance-card">
+                        <div class="performance-header">
+                            <h6>My Leave &amp; Payroll Snapshot</h6>
+                        </div>
+                        <div id="empSummarySnapshot">
+                            <div class="text-muted py-3" style="font-size:12.5px;">Loading personal summary...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="employees-section">
+                    <div class="employees-header">
+                        <h6>My Recent Activity</h6>
+                    </div>
+                    <div class="card-item" style="padding:20px;" id="empRecentActivityList">
+                        <div class="audit-item">
+                            <div class="audit-dot" style="background:#ff9f43;"></div>
+                            <div class="audit-text">Loading recent updates...</div>
+                            <div class="audit-time">Today</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================================================================
+                 TAB 2: MY PROFILE
+                 ================================================================ -->
+            <div class="tab-pane" id="tab-my-profile">
+                <div class="dashboard-header">
+                    <div>
+                        <h2>My Profile</h2>
+                        <p class="text-muted m-0" style="font-size:13px;">Your personal details, contact information, and employment profile.</p>
+                    </div>
+                </div>
+
+                <!-- Profile Card -->
+                <div class="my-profile-card">
+                    <div class="my-profile-avatar emp-avatar-text" style="background:linear-gradient(135deg, #f59e0b, #d97706);">HN</div>
+                    <div class="my-profile-info">
+                        <h5 class="emp-name-text">Hazel Nutt</h5>
+                        <p><span class="emp-role-text">Lead UIUX Designer</span> &nbsp;•&nbsp; <span class="emp-dept-text">Team Projects</span> &nbsp;•&nbsp; <span class="status-badge status-full-time" style="display:inline;">● <span class="emp-status-text">Full-time</span></span></p>
+                        <p style="margin-top:4px;"><span class="emp-id-text">EMP120124</span> &nbsp;•&nbsp; <span class="emp-email-text">hazelnut@mail.com</span></p>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="card-item">
+                            <h6 class="fw-bold mb-3" style="font-size:14px;"><i class="fas fa-user text-primary me-2"></i>Personal Information</h6>
+                            <div class="row g-2" style="font-size:13px;">
+                                <div class="col-5 text-muted">Full Name:</div><div class="col-7 fw-semibold emp-name-text">Hazel Nutt</div>
+                                <div class="col-5 text-muted">Employee ID:</div><div class="col-7 fw-semibold emp-id-text">EMP120124</div>
+                                <div class="col-5 text-muted">Email:</div><div class="col-7 fw-semibold emp-email-text">hazelnut@mail.com</div>
+                                <div class="col-5 text-muted">Phone:</div><div class="col-7 fw-semibold emp-phone-text">+1 (555) 020-1234</div>
+                                <div class="col-5 text-muted">Join Date:</div><div class="col-7 fw-semibold emp-joindate-text">--</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card-item">
+                            <h6 class="fw-bold mb-3" style="font-size:14px;"><i class="fas fa-briefcase text-warning me-2"></i>Employment Details</h6>
+                            <div class="row g-2" style="font-size:13px;">
+                                <div class="col-5 text-muted">Department:</div><div class="col-7 fw-semibold emp-dept-text">Team Projects</div>
+                                <div class="col-5 text-muted">Designation:</div><div class="col-7 fw-semibold emp-role-text">Lead UIUX Designer</div>
+                                <div class="col-5 text-muted">Employment:</div><div class="col-7 fw-semibold emp-status-text">Full-time</div>
+                                <div class="col-5 text-muted">Shift:</div><div class="col-7 fw-semibold">09:00 AM – 06:00 PM</div>
+                                <div class="col-5 text-muted">Reporting To:</div><div class="col-7 fw-semibold">Elena Rostova (HR)</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="card-item">
+                            <h6 class="fw-bold mb-3" style="font-size:14px;"><i class="fas fa-chart-line text-success me-2"></i>Leave Balances &amp; Key Metrics</h6>
+                            <div class="row g-3">
+                                <div class="col-md-4 text-center">
+                                    <div style="font-size:32px; font-weight:800; color:#26de81;" class="emp-att-rate-val" id="empAttendanceRateVal2">0%</div>
+                                    <div style="font-size:12px; color:#8c98a4;">Attendance Rate</div>
+                                </div>
+                                <div class="col-md-4 text-center">
+                                    <div style="font-size:32px; font-weight:800; color:#667eea;"><span class="emp-annual-leave-bal" id="empAnnualLeaveBal2">0</span> Days</div>
+                                    <div style="font-size:12px; color:#8c98a4;">Annual Leave Remaining</div>
+                                </div>
+                                <div class="col-md-4 text-center">
+                                    <div style="font-size:32px; font-weight:800; color:#ff9f43;"><span class="emp-sick-leave-bal" id="empSickLeaveBal2">0</span> Days</div>
+                                    <div style="font-size:12px; color:#8c98a4;">Sick Leave Remaining</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================================================================
+                 TAB 3: MY ATTENDANCE
+                 ================================================================ -->
+            <div class="tab-pane" id="tab-attendance">
+                <div class="dashboard-header">
+                    <div>
+                        <h2>My Attendance Log</h2>
+                        <p class="text-muted m-0" style="font-size:13px;">Your personal check-in/check-out logs and historical punch records.</p>
+                    </div>
+                </div>
+                <div class="dashboard-cards">
+                    <div class="card-item card-green">
+                        <div class="card-label">Days Present This Month</div>
+                        <div class="card-main-value emp-days-present-val" id="empDaysPresentValTab">0 / 0 days</div>
+                        <div class="card-sub-values"><span>● Based on recorded shifts</span></div>
+                    </div>
+                    <div class="card-item card-orange">
+                        <div class="card-label">Days on Leave</div>
+                        <div class="card-main-value" id="empDaysOnLeaveVal">0</div>
+                        <div class="card-sub-values"><span>● Approved leave status</span></div>
+                    </div>
+                    <div class="card-item card-blue">
+                        <div class="card-label">Avg Check-in Time</div>
+                        <div class="card-main-value" id="empAvgCheckInVal">--:--</div>
+                        <div class="card-sub-values"><span id="empCheckInSubVal">● Calculated from punch logs</span></div>
+                    </div>
+                </div>
+                <div class="employees-section">
+                    <div class="employees-header"><h6>My Attendance Logs</h6></div>
+                    <div class="table-responsive-wrapper">
+                        <table class="employees-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Day</th>
+                                    <th>Check-In</th>
+                                    <th>Check-Out</th>
+                                    <th>Total Hours</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="empPersonalAttendanceBody">
+                                <!-- Populated dynamically by HRMSApp.renderEmployeePortal() -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================================================================
+                 TAB 4: LEAVE MANAGEMENT (SELF)
+                 ================================================================ -->
+            <div class="tab-pane" id="tab-leave">
+                <div class="dashboard-header">
+                    <div>
+                        <h2>My Leave Management</h2>
+                        <p class="text-muted m-0" style="font-size:13px;">Apply for leave and track your leave balances and request approvals.</p>
+                    </div>
+                    <div class="header-controls">
+                        <button type="button" class="btn btn-primary rounded-pill px-4" onclick="HRMSApp.openModal('modal-apply-leave')">
+                            <i class="fas fa-calendar-plus me-1"></i> Apply for Leave
+                        </button>
+                    </div>
+                </div>
+                <div class="dashboard-cards">
+                    <div class="card-item card-blue">
+                        <div class="card-label">Annual Paid Leave</div>
+                        <div class="card-main-value"><span class="emp-annual-leave-bal" id="empAnnualLeaveBalTab">0</span> <span style="font-size:15px; color:#8c98a4;">/ 18 Days</span></div>
+                        <div class="card-sub-values"><span>Balance active for current cycle</span></div>
+                    </div>
+                    <div class="card-item card-green">
+                        <div class="card-label">Sick Leave</div>
+                        <div class="card-main-value"><span class="emp-sick-leave-bal" id="empSickLeaveBal">0</span> <span style="font-size:15px; color:#8c98a4;">/ 10 Days</span></div>
+                        <div class="card-sub-values"><span>Medical certificate if &gt;2 days</span></div>
+                    </div>
+                    <div class="card-item card-orange">
+                        <div class="card-label">Casual / Personal Leave</div>
+                        <div class="card-main-value"><span class="emp-casual-leave-bal" id="empCasualLeaveBal">0</span> <span style="font-size:15px; color:#8c98a4;">/ 6 Days</span></div>
+                        <div class="card-sub-values"><span>Short-notice emergency leave</span></div>
+                    </div>
+                </div>
+                <div class="employees-section">
+                    <div class="employees-header"><h6>My Submitted Leave Requests</h6></div>
+                    <div class="table-responsive-wrapper">
+                        <table class="employees-table">
+                            <thead>
+                                <tr>
+                                    <th>Request ID</th>
+                                    <th>Leave Type</th>
+                                    <th>Dates</th>
+                                    <th>Days</th>
+                                    <th>Reason</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="empPersonalLeavesBody">
+                                <!-- Populated dynamically by HRMSApp.renderEmployeePortal() -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================================================================
+                 TAB 5: MY PAYSLIP (SELF ONLY)
+                 ================================================================ -->
+            <div class="tab-pane" id="tab-payslip">
+                <div class="dashboard-header">
+                    <div>
+                        <h2>My Payslip &amp; Compensation</h2>
+                        <p class="text-muted m-0" style="font-size:13px;">View your itemized monthly salary statement and statutory deductions.</p>
+                    </div>
+                </div>
+
+                <div class="employees-section">
+                    <div class="employees-header">
+                        <h6>Salary Statement Period</h6>
+                        <div class="employees-controls">
+                            <select class="filter-btn" id="empPayslipMonthSelect">
+                                <option value="November 2026">November 2026</option>
+                                <option value="October 2026" selected>October 2026</option>
+                                <option value="September 2026">September 2026</option>
+                                <option value="August 2026">August 2026</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Payslip Sheet Container -->
+                    <div id="empPayslipContainer">
+                        <!-- Populated dynamically by HRMSApp.renderEmployeePortal() using documented standard formulas -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================================================================
+                 TAB 6: FEEDBACK
+                 ================================================================ -->
+            <div class="tab-pane" id="tab-feedback">
+                <div class="dashboard-header">
+                    <div>
+                        <h2>Employee Feedback &amp; Surveys</h2>
+                        <p class="text-muted m-0" style="font-size:13px;">Share anonymous feedback, workplace suggestions, and ratings with HR.</p>
+                    </div>
+                    <div class="header-controls">
+                        <button type="button" class="btn btn-primary rounded-pill px-4" onclick="HRMSApp.openModal('modal-feedback')">
+                            <i class="fas fa-pen-fancy me-1"></i> Submit Feedback
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Personal & Company Feedback List -->
+                <div id="empPersonalFeedbackList">
+                    <!-- Populated dynamically by HRMSApp.renderEmployeePortal() -->
+                </div>
+            </div>
+
+            <!-- ================================================================
+                 TAB 7: COMPLAINT BOX (SELF)
+                 ================================================================ -->
+            <div class="tab-pane" id="tab-complaints">
+                <div class="dashboard-header">
+                    <div>
+                        <h2>Confidential Complaint Box</h2>
+                        <p class="text-muted m-0" style="font-size:13px;">File confidential grievances and track your ticket status and HR resolution.</p>
+                    </div>
+                    <div class="header-controls">
+                        <button type="button" class="btn btn-danger rounded-pill px-4" onclick="HRMSApp.openModal('modal-complaint')">
+                            <i class="fas fa-shield-alt me-1"></i> File Grievance Ticket
+                        </button>
+                    </div>
+                </div>
+                <div class="employees-section">
+                    <div class="employees-header"><h6>My Grievance Tickets</h6></div>
+                    <div class="table-responsive-wrapper">
+                        <table class="employees-table">
+                            <thead>
+                                <tr>
+                                    <th>Ticket ID</th>
+                                    <th>Category</th>
+                                    <th>Subject</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Resolution Notes</th>
+                                </tr>
+                            </thead>
+                            <tbody id="empPersonalComplaintsBody">
+                                <!-- Populated dynamically by HRMSApp.renderEmployeePortal() -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         INTERACTIVE MODALS
+         ========================================================================== -->
+
+    <!-- 1. Apply Leave Modal -->
+    <div class="modal-overlay" id="modal-apply-leave">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h5 class="fw-bold"><i class="fas fa-calendar-plus text-primary me-2"></i> Apply for Leave</h5>
+                <button type="button" class="modal-close-btn" onclick="HRMSApp.closeModal('modal-apply-leave')">&times;</button>
+            </div>
+            <form id="applyLeaveForm" novalidate>
+                <div class="modal-body">
+                    <div class="alert alert-danger py-2 px-3 d-none mb-3" id="leaveErrorBox" role="alert" style="font-size:12.5px;"></div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Leave Type <span class="text-danger">*</span></label>
+                        <select class="form-select" id="leaveTypeSelect" required>
+                            <option value="Annual Leave">Annual Paid Leave</option>
+                            <option value="Sick Leave">Sick Leave</option>
+                            <option value="Casual Leave">Casual / Personal Leave</option>
+                        </select>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label fw-bold">Start Date <span class="text-danger">*</span></label>
+                            <input type="date" class="form-control" id="leaveStartDate" required>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label fw-bold">End Date <span class="text-danger">*</span></label>
+                            <input type="date" class="form-control" id="leaveEndDate" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Reason <span class="text-danger">*</span></label>
+                        <textarea class="form-control" id="leaveReasonText" rows="3" placeholder="Context for HR approval..." required></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-light rounded-pill px-4" onclick="HRMSApp.closeModal('modal-apply-leave')">Cancel</button>
+                    <button type="submit" class="btn btn-primary rounded-pill px-4" id="btnSubmitLeave">Submit Request</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. Feedback Modal -->
+    <div class="modal-overlay" id="modal-feedback">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h5 class="fw-bold"><i class="fas fa-comment-dots text-primary me-2"></i> Submit Feedback</h5>
+                <button type="button" class="modal-close-btn" onclick="HRMSApp.closeModal('modal-feedback')">&times;</button>
+            </div>
+            <form id="feedbackForm" novalidate>
+                <div class="modal-body">
+                    <div class="alert alert-danger py-2 px-3 d-none mb-3" id="feedbackErrorBox" role="alert" style="font-size:12.5px;"></div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Category <span class="text-danger">*</span></label>
+                        <select class="form-select" id="feedbackCategorySelect" required>
+                            <option value="Workplace Culture">Workplace Culture</option>
+                            <option value="Facilities &amp; Tools">Facilities &amp; Tools</option>
+                            <option value="Learning &amp; Growth">Learning &amp; Growth</option>
+                            <option value="Management &amp; Leadership">Management &amp; Leadership</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Rating <span class="text-danger">*</span></label>
+                        <select class="form-select" id="feedbackRatingSelect" required>
+                            <option value="5">⭐⭐⭐⭐⭐ Excellent (5/5)</option>
+                            <option value="4">⭐⭐⭐⭐ Good (4/5)</option>
+                            <option value="3">⭐⭐⭐ Average (3/5)</option>
+                            <option value="2">⭐⭐ Poor (2/5)</option>
+                            <option value="1">⭐ Very Poor (1/5)</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Your Message <span class="text-danger">*</span></label>
+                        <textarea class="form-control" id="feedbackMessageText" rows="4" placeholder="Share constructive suggestions or appreciation..." required></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-light rounded-pill px-4" onclick="HRMSApp.closeModal('modal-feedback')">Cancel</button>
+                    <button type="submit" class="btn btn-primary rounded-pill px-4" id="btnSubmitFeedback">Submit Feedback</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. Complaint Modal -->
+    <div class="modal-overlay" id="modal-complaint">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h5 class="fw-bold"><i class="fas fa-shield-alt text-danger me-2"></i> File Grievance Ticket</h5>
+                <button type="button" class="modal-close-btn" onclick="HRMSApp.closeModal('modal-complaint')">&times;</button>
+            </div>
+            <form id="complaintForm" novalidate>
+                <div class="modal-body">
+                    <div class="alert alert-danger py-2 px-3 d-none mb-3" id="complaintErrorBox" role="alert" style="font-size:12.5px;"></div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Category <span class="text-danger">*</span></label>
+                        <select class="form-select" id="complaintCategorySelect" required>
+                            <option value="IT &amp; Access">IT &amp; Access Issue</option>
+                            <option value="Payroll &amp; Allowance">Payroll &amp; Allowance</option>
+                            <option value="Workplace Facilities">Workplace Facilities</option>
+                            <option value="HR Policy &amp; Code of Conduct">HR Policy &amp; Code of Conduct</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Priority</label>
+                        <select class="form-select" id="complaintPrioritySelect">
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High" selected>High</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Subject <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="complaintSubjectInput" placeholder="Brief summary of the issue..." required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Detailed Concern <span class="text-danger">*</span></label>
+                        <textarea class="form-control" id="complaintDescText" rows="3" placeholder="Describe your concern in detail..." required></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-light rounded-pill px-4" onclick="HRMSApp.closeModal('modal-complaint')">Cancel</button>
+                    <button type="submit" class="btn btn-danger rounded-pill px-4" id="btnSubmitComplaint">Submit Grievance</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 4. Notifications Modal -->
+    <div class="modal-overlay" id="modal-notifications">
+        <div class="modal-dialog" style="max-width:440px;">
+            <div class="modal-header">
+                <div>
+                    <h5 class="m-0 fw-bold"><i class="fas fa-bell text-warning me-2"></i> My Notifications</h5>
+                    <span class="text-muted" style="font-size:12px;">Recent Updates &amp; Alerts</span>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <button type="button" class="btn btn-xs btn-outline-secondary rounded-pill" onclick="HRMSApp.clearNotifications()" style="font-size:11px; padding:3px 10px;" title="Mark All as Read"><i class="fas fa-check-double me-1"></i>Read All</button>
+                    <button type="button" class="modal-close-btn" onclick="HRMSApp.closeModal('modal-notifications')">&times;</button>
+                </div>
+            </div>
+            <div class="modal-body p-0" id="notificationsList">
+                <!-- Populated dynamically by HRMSApp.renderNotifications() -->
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-secondary rounded-pill px-4" onclick="HRMSApp.closeModal('modal-notifications')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. Calendar Modal -->
+    <div class="modal-overlay" id="modal-calendar-view">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-header">
+                <div><h5 class="fw-bold"><i class="fas fa-calendar-alt text-primary me-2"></i> Company Calendar</h5><span class="text-muted" style="font-size:12px;" id="calendarMonthTitle">Current Month</span></div>
+                <button type="button" class="modal-close-btn" onclick="HRMSApp.closeModal('modal-calendar-view')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="calendar-grid-header"><div>SUN</div><div>MON</div><div>TUE</div><div>WED</div><div>THU</div><div>FRI</div><div>SAT</div></div>
+                <div class="calendar-grid-days" id="calendarGridDays">
+                    <!-- Populated dynamically by HRMSApp.renderCompanyCalendar() -->
+                </div>
+                <div class="d-flex flex-wrap gap-3 mt-3 pt-2 border-top" style="font-size:11.5px;">
+                    <span><span class="badge bg-primary me-1">Today</span> Current Date</span>
+                    <span><span class="badge bg-success me-1">Payroll</span> 25th Salary Disbursement</span>
+                    <span><span class="badge bg-warning text-dark me-1">Leave</span> Approved Leave</span>
+                    <span><span class="badge bg-danger me-1">Holiday</span> Weekend / Holiday</span>
+                </div>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-secondary rounded-pill px-4" onclick="HRMSApp.closeModal('modal-calendar-view')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. Confirm Action Modal -->
+    <div class="modal-overlay" id="modal-confirm-action">
+        <div class="modal-dialog modal-sm text-center">
+            <div class="modal-header">
+                <h5 id="confirmActionTitle" class="text-danger"><i class="fas fa-exclamation-triangle me-2"></i> Confirm Action</h5>
+                <button type="button" class="modal-close-btn" onclick="HRMSApp.closeModal('modal-confirm-action')">&times;</button>
+            </div>
+            <div class="modal-body text-center">
+                <p style="font-size:13.5px; color:#475569;" id="confirmActionMessage">Are you sure you want to proceed?</p>
+            </div>
+            <div class="modal-footer justify-content-center border-0">
+                <button type="button" class="btn btn-light rounded-pill px-4" onclick="HRMSApp.closeModal('modal-confirm-action')">Cancel</button>
+                <button type="button" class="btn btn-danger rounded-pill px-4" id="btnConfirmActionOk">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. User Profile Modal -->
+    <div class="modal-overlay" id="modal-user-profile">
+        <div class="modal-dialog">
+            <div class="modal-header border-0 pb-0">
+                <button type="button" class="modal-close-btn ms-auto" onclick="HRMSApp.closeModal('modal-user-profile')">&times;</button>
+            </div>
+            <div class="modal-body text-center pt-0 px-4 pb-4">
+                <div class="user-avatar mx-auto mb-3 emp-avatar-text" style="width:72px; height:72px; font-size:26px; background:linear-gradient(135deg, #f59e0b, #d97706); box-shadow:0 4px 12px rgba(245,158,11,0.4);">HN</div>
+                <h5 class="fw-bold mb-0 emp-name-text">Hazel Nutt</h5>
+                <span class="badge bg-warning-subtle text-warning rounded-pill px-3 py-1 my-2 emp-role-text" style="font-size:11px;">Lead UIUX Designer</span>
+                <p class="text-muted mb-3" style="font-size:12px;"><span class="emp-email-text">hazelnut@mail.com</span> • Employee ID: <strong class="emp-id-text">EMP120124</strong></p>
+                <div class="p-3 bg-light rounded-3 border text-start mb-3">
+                    <label class="form-label fw-bold mb-1" style="font-size:11px; text-transform:uppercase; color:#64748b;">My Status</label>
+                    <div class="fw-semibold text-success"><i class="fas fa-circle me-1" style="font-size:9px;"></i> Active &amp; Available for work</div>
+                </div>
+                <div class="d-grid gap-2">
+                    <label for="radio-my-profile" onclick="HRMSApp.closeModal('modal-user-profile')" class="btn btn-outline-primary btn-sm rounded-pill" style="cursor:pointer;"><i class="fas fa-user me-1"></i> View My Profile</label>
+                    <a href="login.html" class="btn btn-outline-danger btn-sm rounded-pill logout-btn" data-action="logout"><i class="fas fa-sign-out-alt me-1"></i> Sign Out</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="js/vendor/bootstrap.bundle.min.js"></script>
+    <!-- App Architecture Scripts -->
+    <script src="js/storage.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Guard route: Employee, Admin, or HR allowed
+        HRMSAuth.requireAuth(['employee', 'admin', 'hr']);
+    </script>
+</body>
+</html>

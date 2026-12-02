@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — Employee &amp; HR Management System</title>
+    <!-- Bootstrap 5 CSS -->
+    <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+    <!-- FontAwesome 6 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Custom Login CSS -->
+    <link rel="stylesheet" href="css/login.css">
+    <style>
+        .role-btn-card {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            padding: 12px 8px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            color: #64748b;
+            text-align: center;
+            transition: all 0.2s ease;
+            background: #fff;
+        }
+        .role-btn-card:hover {
+            border-color: #cbd5e1;
+            background: #f8fafc;
+        }
+        .role-btn-card.active {
+            border-color: #667eea;
+            background: #eef2ff;
+            color: #4338ca;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+        }
+        .role-btn-card.active.role-hr {
+            border-color: #26de81;
+            background: #f0fdf4;
+            color: #15803d;
+            box-shadow: 0 0 0 3px rgba(38, 222, 129, 0.2);
+        }
+        .role-btn-card.active.role-employee {
+            border-color: #ff9f43;
+            background: #fff7ed;
+            color: #c2410c;
+            box-shadow: 0 0 0 3px rgba(255, 159, 67, 0.2);
+        }
+    </style>
+</head>
+<body class="login-page">
+
+    <div class="login-wrapper">
+
+        <!-- LEFT PANEL: Branding & Highlights -->
+        <div class="login-brand-panel">
+            <div class="brand-icon">O</div>
+            <div class="brand-title">Employee &amp; HR Management System</div>
+            <div class="brand-subtitle">Unified workforce operations platform for administrators, HR specialists, and employees.</div>
+
+            <div class="brand-features">
+                <div class="brand-feature-item">
+                    <div class="brand-feature-dot dot-blue"></div>
+                    <span>Interactive KPIs, Payroll &amp; Attendance</span>
+                </div>
+                <div class="brand-feature-item">
+                    <div class="brand-feature-dot dot-orange"></div>
+                    <span>Leave Approval Workflow &amp; Deductions</span>
+                </div>
+                <div class="brand-feature-item">
+                    <div class="brand-feature-dot dot-green"></div>
+                    <span>Role-Based Dashboards (Admin / HR / Employee)</span>
+                </div>
+                <div class="brand-feature-item">
+                    <div class="brand-feature-dot dot-purple"></div>
+                    <span>Persistent Feedback &amp; Grievance Handling</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT PANEL: Login Form -->
+        <div class="login-form-panel">
+            <div class="login-heading">Welcome back 👋</div>
+            <div class="login-subheading">Select your role and sign in</div>
+
+            <!-- Role Selector: Admin, HR, Employee -->
+            <div class="mb-3">
+                <label style="display:block; font-size:11px; font-weight:700; color:#475569; margin-bottom:8px; text-transform:uppercase; letter-spacing:0.5px;">1. Choose Role</label>
+                <div class="d-flex gap-2">
+                    <button type="button" class="role-btn-card active" data-role="admin" id="btnRoleAdmin">
+                        <i class="fas fa-user-shield fs-4"></i>
+                        <span>Admin</span>
+                        <small style="font-size:10px; opacity:0.8;">Full System</small>
+                    </button>
+                    <button type="button" class="role-btn-card role-hr" data-role="hr" id="btnRoleHr">
+                        <i class="fas fa-user-cog fs-4"></i>
+                        <span>HR Portal</span>
+                        <small style="font-size:10px; opacity:0.8;">Operations</small>
+                    </button>
+                    <button type="button" class="role-btn-card role-employee" data-role="employee" id="btnRoleEmp">
+                        <i class="fas fa-user-tie fs-4"></i>
+                        <span>Employee</span>
+                        <small style="font-size:10px; opacity:0.8;">Self-Service</small>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Error Alert -->
+            <div class="alert alert-danger py-2 px-3 d-none mb-3" id="loginAlert" role="alert" style="font-size:13px;">
+                <i class="fas fa-exclamation-circle me-1"></i> <span id="loginAlertText">Error message here</span>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" autocomplete="off">
+                <input type="hidden" id="selectedRole" value="admin">
+
+                <div class="form-group mb-3">
+                    <label id="usernameLabel" for="loginUsername">Admin Username</label>
+                    <input type="text" class="form-input" id="loginUsername" placeholder="Enter admin username..." required>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label for="loginPassword">Password</label>
+                    <div class="position-relative">
+                        <input type="password" class="form-input pe-5" id="loginPassword" placeholder="Enter password..." required>
+                        <button type="button" id="togglePasswordBtn" aria-label="Toggle password visibility" class="btn btn-link position-absolute end-0 top-50 translate-middle-y text-muted text-decoration-none pe-3" style="font-size:14px;">
+                            <i class="fas fa-eye" id="togglePasswordIcon"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-meta mb-3">
+                    <label class="remember-label">
+                        <input type="checkbox" id="rememberMe" checked>
+                        Remember session
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-login-admin w-100 border-0" id="submitLoginBtn">
+                    <i class="fas fa-user-shield me-2"></i> Login as Administrator
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="js/vendor/bootstrap.bundle.min.js"></script>
+    <!-- App Scripts -->
+    <script src="js/storage.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const roleButtons = document.querySelectorAll('.role-btn-card');
+            const selectedRoleInput = document.getElementById('selectedRole');
+            const usernameInput = document.getElementById('loginUsername');
+            const passwordInput = document.getElementById('loginPassword');
+            const usernameLabel = document.getElementById('usernameLabel');
+            const loginForm = document.getElementById('loginForm');
+            const loginAlert = document.getElementById('loginAlert');
+            const loginAlertText = document.getElementById('loginAlertText');
+            const submitBtn = document.getElementById('submitLoginBtn');
+            const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+            const togglePasswordIcon = document.getElementById('togglePasswordIcon');
+
+            function setRole(role) {
+                selectedRoleInput.value = role;
+                roleButtons.forEach(btn => {
+                    if (btn.dataset.role === role) {
+                        btn.classList.add('active');
+                    } else {
+                        btn.classList.remove('active');
+                    }
+                });
+
+                submitBtn.className = 'btn-login-admin w-100 border-0';
+                if (role === 'admin') {
+                    usernameLabel.textContent = 'Admin Username';
+                    usernameInput.placeholder = 'Enter admin username...';
+                    submitBtn.style.background = '';
+                    submitBtn.innerHTML = '<i class="fas fa-user-shield me-2"></i> Login as Administrator';
+                } else if (role === 'hr') {
+                    usernameLabel.textContent = 'HR Username';
+                    usernameInput.placeholder = 'Enter HR username...';
+                    submitBtn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+                    submitBtn.innerHTML = '<i class="fas fa-user-cog me-2"></i> Login to HR Operations';
+                } else {
+                    usernameLabel.textContent = 'Employee ID or Username';
+                    usernameInput.placeholder = 'e.g. EMP120124 or email';
+                    submitBtn.style.background = 'linear-gradient(135deg, #ff9f43, #f59e0b)';
+                    submitBtn.innerHTML = '<i class="fas fa-user-tie me-2"></i> Login to Employee Portal';
+                }
+                loginAlert.classList.add('d-none');
+            }
+
+            roleButtons.forEach(btn => {
+                btn.addEventListener('click', () => setRole(btn.dataset.role));
+            });
+
+            // Toggle password visibility
+            togglePasswordBtn.addEventListener('click', () => {
+                if (passwordInput.type === 'password') {
+                    passwordInput.type = 'text';
+                    togglePasswordIcon.classList.remove('fa-eye');
+                    togglePasswordIcon.classList.add('fa-eye-slash');
+                } else {
+                    passwordInput.type = 'password';
+                    togglePasswordIcon.classList.remove('fa-eye-slash');
+                    togglePasswordIcon.classList.add('fa-eye');
+                }
+            });
+
+            // Handle submission with async REST API verification
+            loginForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                loginAlert.classList.add('d-none');
+
+                const role = selectedRoleInput.value;
+                const username = usernameInput.value.trim();
+                const password = passwordInput.value.trim();
+
+                submitBtn.disabled = true;
+                const originalHtml = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i> Verifying Credentials...';
+
+                try {
+                    const result = await HRMSAuth.loginAsync(username, password, role);
+
+                    if (result && result.success) {
+                        window.location.href = result.redirectUrl;
+                    } else {
+                        loginAlertText.textContent = (result && result.message) || 'Invalid authentication credentials.';
+                        loginAlert.classList.remove('d-none');
+                    }
+                } catch (err) {
+                    loginAlertText.textContent = 'Authentication error: ' + err.message;
+                    loginAlert.classList.remove('d-none');
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalHtml;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
